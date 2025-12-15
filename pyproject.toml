@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mc_finetune_studio"
+version = "0.1.0"
+description = "本地 Minecraft 建筑补全模型微调工作台（支持 .schem / Axiom .bp，带 GUI、进度、图表与错误报告）"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "h5py>=3.10",
+  "tqdm>=4.66",
+  "pydantic>=2.7",
+  "huggingface-hub>=0.24",
+  "safetensors>=0.4",
+  "psutil>=6.0",
+]
+
+[project.optional-dependencies]
+schem = [
+  "schempy>=0.0.12",
+]
+train = [
+  "lightning>=2.2,<2.3",
+  "tensorboard>=2.17",
+]
+gui = [
+  "streamlit>=1.36",
+  "plotly>=5.22",
+  "pandas>=2.2",
+]
+translate = [
+  "PyMCTranslate",
+  "amulet-core>=1.9.0",
+  "amulet-nbt",
+]
+dev = [
+  "pytest>=8.2",
+  "ruff>=0.6",
+]
+all = [
+  "mc_finetune_studio[schem,train,gui,translate,dev]",
+]
+
+[project.scripts]
+mcfs = "mc_finetune_studio.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mc_finetune_studio"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
